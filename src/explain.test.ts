@@ -53,7 +53,7 @@ describe('deriveReasonCode: reads the authoritative Result only', () => {
     expect(
       deriveReasonCode({
         kind: 'error',
-        reasons: ['Booking length is 121 minutes. Maximum allowed is 120 minutes.'],
+        reasons: ['Booking is too long: 121 minutes requested. Maximum allowed is 120 minutes — please choose a shorter duration.'],
       })
     ).toEqual({ isAvailable: false, reasonCode: 'TOO_LONG' });
     expect(

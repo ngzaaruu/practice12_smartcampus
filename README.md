@@ -23,6 +23,16 @@ npm run lint      # eslint
 npm run build     # production build
 ```
 
+## Requirements
+Node.js 18+ and npm. No secrets or environment variables are needed; `.env`,
+`node_modules/` and `dist/` are excluded by `.gitignore`.
+
+## Team workflow (Practice 13)
+Every change starts from an issue, is made on a feature branch
+(e.g. `fix/duration-feedback`), and reaches `main` only through a reviewed pull
+request with passing `npm test`, `npm run typecheck` and `npm run lint`.
+No direct pushes to `main`.
+
 ## Source layout
 - `src/App.tsx` — main UI: room finder, time inputs, availability result, timeline.
 - `src/availability.ts` — pure availability rules (time range, duration, overlap, blocked).

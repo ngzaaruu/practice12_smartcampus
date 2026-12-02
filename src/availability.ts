@@ -57,6 +57,11 @@ export const parseMin = (raw: string): number | null => {
   return Number(trimmed);
 };
 
+// AC2 / AC6: one shared, actionable message for a too-long booking (Issue #1).
+// Keeps the phrase "Maximum allowed" so deriveReasonCode still maps it to TOO_LONG.
+export const tooLongMessage = (duration: number): string =>
+  `Booking is too long: ${duration} minutes requested. Maximum allowed is ${TIME_LIMITS.maxDuration} minutes — please choose a shorter duration.`;
+
 // ---- core availability logic ----
 export function checkAvailability(input: TimeInput, room: RoomAvailabilityData): Result {
   const { startRaw, endRaw } = input;
@@ -100,9 +105,7 @@ export function checkAvailability(input: TimeInput, room: RoomAvailabilityData):
   if (duration > L.maxDuration) {
     return {
       kind: 'error',
-      reasons: [
-        `Booking length is ${duration} minutes. Maximum allowed is ${L.maxDuration} minutes.`,
-      ],
+      reasons: [tooLongMessage(duration)],
     };
   }
 

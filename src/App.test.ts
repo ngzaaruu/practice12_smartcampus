@@ -27,7 +27,7 @@ describe('checkAvailability (current behavior baseline)', () => {
   it('rejects a 121-minute booking', () => {
     expect(checkAvailability('720', '841', false)).toEqual({
       kind: 'error',
-      reasons: ['Booking length is 121 minutes. Maximum allowed is 120 minutes.'],
+      reasons: ['Booking is too long: 121 minutes requested. Maximum allowed is 120 minutes — please choose a shorter duration.'],
     });
   });
 

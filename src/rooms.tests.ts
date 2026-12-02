@@ -52,7 +52,7 @@ describe('checkAvailability: time rules (AC1, AC2)', () => {
   it('rejects 700–821 (121 minutes)', () => {
     expect(check('700', '821', C110)).toEqual({
       kind: 'error',
-      reasons: ['Booking length is 121 minutes. Maximum allowed is 120 minutes.'],
+      reasons: ['Booking is too long: 121 minutes requested. Maximum allowed is 120 minutes — please choose a shorter duration.'],
     });
   });
 });

@@ -44,7 +44,7 @@ describe('Practice 12 contract: T1–T8', () => {
     const out = check('720', '121');
     expect(out.isAvailable).toBe(false);
     expect(out.reasonCode).toBe('TOO_LONG');
-    expect(out.message).toBe('Booking length is 121 minutes. Maximum allowed is 120 minutes.');
+    expect(out.message).toBe('Booking is too long: 121 minutes requested. Maximum allowed is 120 minutes — please choose a shorter duration.');
   });
 
   it('T6: past start time -> validation error', () => {
@@ -102,5 +102,39 @@ describe('Practice 12 contract: input validation (AC6)', () => {
     expect(out.reasonCode).toBe('INVALID_TIME');
     expect(out.message).toBe('The booking must end by midnight (start + duration at most 1440).');
     expect(check('1400', '121').reasonCode).toBe('TOO_LONG');
+  });
+});
+
+describe('Issue #2: regression for a 121-minute request', () => {
+  it('0 min rejected, 120 min accepted, 121 min shows the new actionable message', () => {
+    expect(check('720', '0').reasonCode).toBe('INVALID_TIME');
+    expect(check('720', '120').reasonCode).toBe('AVAILABLE');
+    const out = check('720', '121');
+    expect(out.isAvailable).toBe(false);
+    expect(out.reasonCode).toBe('TOO_LONG');
+    expect(out.message).toBe(
+      'Booking is too long: 121 minutes requested. Maximum allowed is 120 minutes — please choose a shorter duration.'
+    );
+  });
+
+  it('shows the real requested length, not a fixed number (review on #3)', () => {
+    const out = check('720', '500');
+    expect(out.reasonCode).toBe('TOO_LONG');
+    expect(out.message).toBe(
+      'Booking is too long: 500 minutes requested. Maximum allowed is 120 minutes — please choose a shorter duration.'
+    );
+  });
+
+  it('keeps overlap, blocked and adjacent decisions unchanged', () => {
+    expect(check('630', '60').reasonCode).toBe('OVERLAP');
+    expect(check('720', '60', true).reasonCode).toBe('BLOCKED');
+    expect(check('660', '60').reasonCode).toBe('AVAILABLE');
+  });
+
+  it('does not mutate existing bookings (AC5)', () => {
+    const before = JSON.stringify(B204.bookings);
+    check('720', '121');
+    check('630', '60');
+    expect(JSON.stringify(B204.bookings)).toBe(before);
   });
 });

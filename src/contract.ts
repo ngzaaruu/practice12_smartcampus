@@ -6,6 +6,7 @@ import {
   TIME_LIMITS,
   checkAvailability,
   parseMin,
+  tooLongMessage,
   type Result,
   type RoomAvailabilityData,
 } from './availability';
@@ -73,9 +74,7 @@ export function checkWithDuration(
   // reported as "too long", the same way the rule engine reports it.
   if (end > L.endMax) {
     if (duration > L.maxDuration) {
-      const reasons = [
-        `Booking length is ${duration} minutes. Maximum allowed is ${L.maxDuration} minutes.`,
-      ];
+      const reasons = [tooLongMessage(duration)];
       return {
         isAvailable: false,
         reasonCode: 'TOO_LONG',

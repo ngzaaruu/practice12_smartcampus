@@ -117,6 +117,14 @@ describe('Issue #2: regression for a 121-minute request', () => {
     );
   });
 
+  it('shows the real requested length, not a fixed number (review on #3)', () => {
+    const out = check('720', '500');
+    expect(out.reasonCode).toBe('TOO_LONG');
+    expect(out.message).toBe(
+      'Booking is too long: 500 minutes requested. Maximum allowed is 120 minutes — please choose a shorter duration.'
+    );
+  });
+
   it('keeps overlap, blocked and adjacent decisions unchanged', () => {
     expect(check('630', '60').reasonCode).toBe('OVERLAP');
     expect(check('720', '60', true).reasonCode).toBe('BLOCKED');
